@@ -1,56 +1,64 @@
-# DevStar Actions Overview
 
-DevStar基于Gitea Actions开发了开箱即用的CI/CD工作流解决方案, 兼容Github Actions生态系统。
+# DevStar Actions 概览
 
-> - 本站中Actions是指DevStar开箱即用的CI/CD工作流解决方案，从不同方面兼容Gitea Actions和Github Actions。
-> - 本站中actions/action是指Actions要使用的脚本/插件，比如"actions/checkout@v4" 或 "kekxv/AiReviewPR@v0.0.6"。
+DevStar Actions 提供开箱即用的 CI/CD 工作流，并兼容 GitHub Actions 生态。
 
-## Actions的安装配置方法
+说明：
 
-- DevStar安装过程中会默认启动一个全局的Actions Runner；
-- 一键启动Actions Runner
+- 本文中的 “Actions” 指 DevStar 的 CI/CD 工作流功能；
+- 本文中的 `actions` / `action` 指工作流中使用的动作（例如 `actions/checkout@v4` 、 `kekxv/AiReviewPR@v0.0.6`等）。
 
-在项目设置、用户设置、组织设置和后台管理中，如果当前用户有创建Actions Runner的权限，可在工作流Actions板块下点击【创建新运行器】，找到【一键启动运行器】可以创建相应作用范围的Actions Runner。
+## 安装与运行器配置
 
-- 手工启动Actions Runner
+DevStar 安装时会默认启用全局 Actions Runner。你可以选择：
 
-在项目设置、用户设置、组织设置和后台管理中，可以在工作流Actions板块下点击【创建新运行器】，可以复制Registration Token。
+- 一键启动：在用户/仓库/组织/后台管理的设置中“工作流 / Actions”页面，拥有权限的用户可点击【创建新运行器】→【一键启动运行器】来快速创建对应作用域（个人/仓库/组织/全局）的 Actions Runner；
+- 手动注册：在同一页面创建新运行器时复制 Registration Token，在目标机器或容器中使用该 Token 手动注册 Actions Runner。不同来源的 Token 对应不同的作用范围（个人/仓库/组织/全局）。
 
-> 不同位置复制的Registration Token创建的Actions Runner有不同的作用范围。
+示例：使用 Docker 启动 Actions Runner
 
-```
-$ docker run  --name devstar-runner -d -v /var/run/docker.sock:/var/run/docker.sock \
-    -e GITEA_INSTANCE_URL=${YOUR_DEVSTAR_URL} \  
-    -e GITEA_RUNNER_REGISTRATION_TOKEN=${YOUR_DEVSTAR_RUNNER_REGISTRATION_TOKEN} \ 
-    devstar.cn/devstar/act_runner:latest
-```
-
-## 使用actions短链接的好处
-
-在DevStar CI/CD工作流配置文件中（如.gitea/workflows/ci-cd.yaml）使用不包含域名的actions短链接，DevStar会智能判断当前平台上是否有相同名称的仓库或镜像仓库，如有则使用当前平台的仓库，没有则默认使用github.com上的仓库。
-
-```
-     - name: 🔍 Check out repository code
-        uses: actions/checkout@v4
-
-     - name: AI Review code
-        uses: kekxv/AiReviewPR@v0.0.6
-
-     - name: Report Test Results 
-        if: always() && github.event_name == 'pull_request'
-        uses: actions/github-script@v6
+```bash
+docker run --name devstar-actions-runner -d -e GITEA_RUNNER_NAME="devstar-actions-runner" -e GITEA_INSTANCE_URL=${YOUR_DEVSTAR_URL} \  
+        -e GITEA_RUNNER_REGISTRATION_TOKEN=${YOUR_DEVSTAR_RUNNER_REGISTRATION_TOKEN} \
+        -e GITEA_RUNNER_LABELS="devcontainer-all:docker://dynamic" -v /var/run/docker.sock:/var/run/docker.sock \
+        devstar.cn/devstar/actions-runner:latest
 ```
 
-> 类似以上actions短链接仓库，如果在当前DevStar平台上创建相应的镜像仓库，可以智能选择拉取本平台上的仓库，从而避免github.com网络访问问题影响CI/CD工作流的执行。
+> devcontainer-all:docker://dynamic 表示该Actions Runner 支持 `.devstar/workflows/` 的 job 配置 runs-on: [标签] 默认使用 .devstar/Dockerfile.[标签] 来构建镜像创建执行CI脚本的运行容器。
 
-## 调试CI/CD工作流
 
-DevStar已支持在线调试CI/CD工作流配置文件脚本，调试方法如下：
+## 使用短链接的好处
 
-- 在项目仓库页面点击【工作流/Actions】，然后选择进入某个工作流，右上角【编辑并运行工作流】即可修改脚本再次执行，运行成功后可以直接提交到对应的仓库分支。
+在 `.devstar/workflows/` 下的工作流文件中使用不含域名的 actions 短链接时，DevStar Actions 会优先判断本平台是否存在同名仓库或镜像仓库：
 
-> 本地配置调试CI/CD工作流的方法参见：
-> - https://cli.github.com
-> - [GitHub Local Actions](https://sanjulaganepola.github.io/github-local-actions-docs/)
-> - https://nektosact.com/
+- 若存在本地镜像仓库，则优先使用本平台镜像仓库，提升稳定性与速度；
+- 否则默认使用 `github.com` 上的公开仓库。
+
+示例：
+
+```yaml
+- name: 🔍 Check out repository code
+   uses: actions/checkout@v4
+
+- name: AI Review code
+   uses: kekxv/AiReviewPR@v0.0.6
+
+- name: Report Test Results
+   if: always() && github.event_name == 'pull_request'
+   uses: actions/github-script@v6
+```
+
+## 调试工作流
+
+DevStar 支持在线编辑并运行工作流以方便调试：
+
+1. 在项目仓库页面点击【工作流 / Actions】并进入目标工作流；
+2. 点击右上角【编辑并运行工作流】，修改并即时执行，成功后可直接提交到仓库分支。
+
+本地调试CI脚本参考链接：
+
+- GitHub CLI: https://cli.github.com
+- GitHub Local Actions: https://sanjulaganepola.github.io/github-local-actions-docs/
+- Act（本地运行 GitHub Actions）: https://nektos.github.io/act/
+
 
