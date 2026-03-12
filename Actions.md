@@ -20,11 +20,11 @@ DevStar 安装时会默认启用全局 Actions Runner。你可以选择：
 ```bash
 docker run --name devstar-actions-runner -d -e GITEA_RUNNER_NAME="devstar-actions-runner" -e GITEA_INSTANCE_URL=${YOUR_DEVSTAR_URL} \  
         -e GITEA_RUNNER_REGISTRATION_TOKEN=${YOUR_DEVSTAR_RUNNER_REGISTRATION_TOKEN} \
-        -e GITEA_RUNNER_LABELS="devcontainer-all:docker://dynamic" -v /var/run/docker.sock:/var/run/docker.sock \
+        -e GITEA_RUNNER_LABELS="Dockerfiles:docker://dynamic" -v /var/run/docker.sock:/var/run/docker.sock \
         devstar.cn/devstar/actions-runner:latest
 ```
 
-> devcontainer-all:docker://dynamic 表示该Actions Runner 支持 `.devstar/workflows/` 的 job 配置 runs-on: [标签] 默认使用 .devstar/Dockerfile.[标签] 来构建镜像创建执行CI脚本的运行容器。
+> Dockerfiles:docker://dynamic 表示该Actions Runner 支持 `.devstar/workflows/` 的 job 配置 runs-on: [标签] 默认使用 .devstar/Dockerfile.[标签] 来构建镜像创建执行CI脚本的运行容器。
 
 
 ## 使用短链接的好处
