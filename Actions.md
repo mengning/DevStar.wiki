@@ -41,7 +41,7 @@ docker run --name devstar-actions-runner -d -e GITEA_RUNNER_NAME="devstar-action
    uses: actions/checkout@v4
 
 - name: AI Review code
-   uses: kekxv/AiReviewPR@v0.0.6
+   uses: devstar-actions/pr-agent@main
 
 - name: Report Test Results
    if: always() && github.event_name == 'pull_request'
