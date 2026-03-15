@@ -6,7 +6,7 @@ DevStar Actions 提供开箱即用的 CI/CD 工作流，并兼容 GitHub Actions
 说明：
 
 - 本文中的 “Actions” 指 DevStar 的 CI/CD 工作流功能；
-- 本文中的 `actions` / `action` 指工作流中使用的动作（例如 `actions/checkout@v4` 、 `kekxv/AiReviewPR@v0.0.6`等）。
+- 本文中的 `actions` / `action` 指工作流中使用的动作（例如 `actions/checkout@v4` 、 `devstar-actions/pr-agent@main`等）。
 
 ## 安装与运行器配置
 
@@ -66,10 +66,11 @@ DevStar 平台支持在线编辑并运行工作流以方便调试CI脚本：
 ```
 chmod +x act_runner
 ./act_runner --version
-
 ```
-如果看到版本信息，则表示您已经下载了正确的二进制文件。
-
+如果看到版本信息，则表示您已经下载了正确的二进制文件。然后可以通过大致如下命令注册自托管Runner。
+```
+./act_runner register --no-interactive --instance <instance_url> --token <registration_token> --name <runner_name> --labels <runner_labels>
+```
 > 注意：自托管Runner（act_runner）与DevStar平台内部集成的Actions Runner略有不同，比如Actions Runner支持Dockerfiles标签、支持actions短链接优先使用本平台镜像加速等。
 
 
