@@ -1,2 +1,1 @@
-[©Mengning Software](https://mengning.com.cn/)
-. 2024-2026 All rights reserved.
+Copyright ©Mengning Software 2024-2026 All rights reserved.
