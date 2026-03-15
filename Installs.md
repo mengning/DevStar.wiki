@@ -6,6 +6,14 @@ devstar start # 运行命令部署 DevStar Studio
 ```
 启动DevStar Studio后打开浏览器首先进入初始配置页面，如使用默认配置点击即可完成安装。
 
+从模板创建项目(比如base模板项目)可以获得包含:
+
+- 支持多种操作系统的Dockerfiles（.devstar/Dockerfiles.OS-TAG）;
+- 立即可用的CI/CD工作流模板（.devstar/workflow/*.yaml）可以运行在多种操作系统的Dockerfiles之上；
+- 立即可用的开发容器，基于您选择的默认操作系统OS-TAG的Dockerfiles构建生成。
+- 在项目设置中添加开发容器启动脚本，可以默认安装Claude Code、OpenClaw、OpenCode等主流AI CLI工具；
+- 通过IDE克隆仓库到本地或IDE进入远程开发容器均可智能完成IDE与DevStar平台的衔接配置。
+
 ## 在Windows上安装
 
 如果您是在Windows环境下，请在cmd命令行下先运行如下命令：
