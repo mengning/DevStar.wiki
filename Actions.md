@@ -61,4 +61,20 @@ DevStar 支持在线编辑并运行工作流以方便调试：
 - GitHub Local Actions: https://sanjulaganepola.github.io/github-local-actions-docs/
 - Act（本地运行 GitHub Actions）: https://nektos.github.io/act/
 
+## 自托管Runner及跨平台支持
+
+您可以从[act_runner发布页面](https://gitea.com/gitea/act_runner/releases)下载二进制文件。 然而，如果您想使用最新的夜间构建版本，可以从[下载页面](https://dl.gitea.com/act_runner/)下载。
+
+下载二进制文件时，请确保您已经下载了适用于您的平台（比如darwin即macOS、Windows、FreeBSD等）的正确版本。 您可以通过运行以下命令进行检查：
+
+
+```
+chmod +x act_runner
+./act_runner --version
+
+```
+如果看到版本信息，则表示您已经下载了正确的二进制文件。
+
+> 注意：自托管Runner（act_runner）与DevStar平台内部集成的Actions Runner略有不同，比如Actions Runner支持Dockerfiles标签、支持actions短链接优先使用本平台镜像加速等。
+
 
