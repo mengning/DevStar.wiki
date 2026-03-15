@@ -1,4 +1,11 @@
-Welcome to the DevStar wiki!
+## 快速开始
+
+```bash
+curl -fsSL https://devstar.cn/install  | bash
+devstar start # 运行命令部署 DevStar Studio
+```
+
+如需在线演示，请访问 [DevStar.cn](https://DevStar.cn)。
 
 ## 文档目录
 
