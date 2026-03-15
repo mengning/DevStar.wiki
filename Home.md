@@ -4,7 +4,7 @@
 curl -fsSL https://devstar.cn/install  | bash
 devstar start # 运行命令部署 DevStar Studio
 ```
-[安装方法详解](Installs)
+- 安装部署方法[详解](Installs)
 
 ## 文档目录
 
