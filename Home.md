@@ -5,8 +5,6 @@ curl -fsSL https://devstar.cn/install  | bash
 devstar start # 运行命令部署 DevStar Studio
 ```
 
-如需在线演示，请访问 [DevStar.cn](https://DevStar.cn)。
-
 ## 文档目录
 
 - [Actions — DevStar Actions 概览](Actions) : 介绍 DevStar 的 CI/CD 工作流、Actions Runner 的安装与调试方法；适合想使用或运维 Actions 的用户。
