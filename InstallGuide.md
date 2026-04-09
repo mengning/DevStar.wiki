@@ -14,7 +14,7 @@ devstar start # 运行命令部署 DevStar Studio
 - 在项目设置中添加开发容器启动脚本，可以默认安装Claude Code、OpenClaw、OpenCode等主流AI CLI工具；
 - 通过IDE克隆仓库到本地或IDE进入远程开发容器均可智能完成IDE与DevStar平台的衔接配置。
 
-## 在Windows上安装
+## 在Windows WSL上安装
 
 如果您是在Windows环境下，请在cmd命令行下先运行如下命令：
 ```
@@ -29,4 +29,9 @@ dism.exe /Online /Enable-Feature /FeatureName:VirtualMachinePlatform /All /Limit
 
 ## 在macOS上安装
 
-待添加
+打开终端参照本文开头安装部署即可。
+
+## 在鸿蒙电脑融合开发引擎上安装
+
+在HarmonyOS 6.0.0的应用商店 > 我的 > 应用尝鲜 中找到“融合开发引擎”，进入openEuler终端环境中参照本文开头安装部署即可。
+
