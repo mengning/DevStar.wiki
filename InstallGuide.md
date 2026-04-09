@@ -35,6 +35,10 @@ dism.exe /Online /Enable-Feature /FeatureName:VirtualMachinePlatform /All /Limit
 
 在HarmonyOS 6.0.0的应用商店 > 我的 > 应用尝鲜 中找到“融合开发引擎”，进入openEuler终端环境中参照本文开头安装部署即可。
 
+## 在云原生（K8s）环境上安装
+
+请联系contact@mengning.com.cn
+
 ## 安装部署过程遇到问题
 
 * 请将您遇到的问题及错误信息评论到：https://github.com/mengning/DevStar/issues/3
