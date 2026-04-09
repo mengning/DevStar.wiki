@@ -8,6 +8,7 @@ devstar start # 运行命令部署 DevStar Studio
 
 从模板创建项目(比如base模板项目)可以获得包含:
 
+- 基于Web的AI助手及内置的MCP Server
 - 支持多种操作系统的Dockerfiles（.devstar/Dockerfiles.OS-TAG）;
 - 立即可用的CI/CD工作流模板（.devstar/workflow/*.yaml）可以运行在多种操作系统的Dockerfiles之上；
 - 立即可用的开发容器，基于您选择的默认操作系统OS-TAG的Dockerfiles构建生成。
