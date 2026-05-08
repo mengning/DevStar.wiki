@@ -47,7 +47,7 @@ DevStar MCP Server 基于 [MCP 协议](https://modelcontextprotocol.io) 实现�
 
 - Claude Code（macOS/Linux）：`~/.claude/mcp_servers.json`
 - Cursor（macOS/Linux）：`~/.cursor/mcp.json`
-- WorkBuddy（macOS）：连接器 -> 自定义连接器 -> 配置MCP 会保存到 `~/.workbuddy/mcp.json`
+- WorkBuddy：连接器 -> 自定义连接器 -> 配置MCP 会保存到 `~/.workbuddy/mcp.json`（macOS/Linux）或`%USERPROFILE%\.workbuddy\mcp.json`（Windows）
 
 添加自定义连接器
 
