@@ -49,8 +49,6 @@ DevStar MCP Server 基于 [MCP 协议](https://modelcontextprotocol.io) 实现�
 - Cursor（macOS/Linux）：`~/.cursor/mcp.json`
 - WorkBuddy：连接器 -> 自定义连接器 -> 配置MCP 会保存到 `~/.workbuddy/mcp.json`（macOS/Linux）或`%USERPROFILE%\.workbuddy\mcp.json`（Windows）
 
-添加自定义连接器
-
 #### VS Code Copilot（示例）
 
 Copilot 的 MCP 配置文件位置：
