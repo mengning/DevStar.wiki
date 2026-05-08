@@ -75,6 +75,10 @@ Copilot 的 MCP 配置文件位置：
 }
 ```
 
+#### WorkBuddy（示例）
+
+添加自定义连接器
+
 详细路径与格式请参考对应 AI 客户端的官方文档或使用 DevStar 插件自动配置。
 
 > 注意：替换 `<YOUR_TOKEN>` 与 `<YOUR_DEVSTAR_HOST>` 为实际值，配置完成后通常需要重启客户端以生效。
