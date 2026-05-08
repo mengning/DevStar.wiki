@@ -47,6 +47,9 @@ DevStar MCP Server 基于 [MCP 协议](https://modelcontextprotocol.io) 实现�
 
 - Claude Code（macOS/Linux）：`~/.claude/mcp_servers.json`
 - Cursor（macOS/Linux）：`~/.cursor/mcp.json`
+- WorkBuddy（macOS）：连接器 -> 自定义连接器 -> 配置MCP 会保存到 `~/.workbuddy/mcp.json`
+
+添加自定义连接器
 
 #### VS Code Copilot（示例）
 
@@ -74,10 +77,6 @@ Copilot 的 MCP 配置文件位置：
 	}
 }
 ```
-
-#### WorkBuddy（示例）
-
-添加自定义连接器
 
 详细路径与格式请参考对应 AI 客户端的官方文档或使用 DevStar 插件自动配置。
 
