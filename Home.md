@@ -1,7 +1,7 @@
 ## 快速开始
 
 ```bash
-curl -fsSL https://devstar.cn/install  | bash
+curl -fsSL https://devstar.cn/install | bash
 devstar start # 运行命令部署 DevStar Studio
 ```
 - 安装部署方法[详解](InstallGuide)

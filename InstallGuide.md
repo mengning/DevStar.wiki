@@ -1,7 +1,7 @@
 ## 安装部署方法
 
 ```bash
-curl -fsSL https://devstar.cn/install  | bash
+curl -fsSL https://devstar.cn/install | bash
 devstar start # 运行命令部署 DevStar Studio
 ```
 启动DevStar Studio后打开浏览器首先进入初始配置页面，如使用默认配置点击即可完成安装。
