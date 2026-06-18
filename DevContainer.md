@@ -101,3 +101,250 @@ User > Repo > Org > Global > devstar.cn
 | Qwen CLI | `QWEN_API_KEY` / `QWEN_BASE_URL` / `QWEN_MODEL` + OpenAI-compatible 配置 | ✅ 可以正常使用 `deepseek-chat` | ✅ 可以正常使用 `gpt-5.5` |
 | Codex CLI | `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` + `~/.codex/config.toml`  | ✅ 正常识别配置，但 DeepSeek 不支持 Codex 使用的 `/responses` API | ✅ 可以正常使用 `gpt-5.5` |
 | iFlow CLI | `IFLOW_API_KEY` / `IFLOW_BASE_URL` / `IFLOW_MODEL_NAME` + `~/.iflow/settings.json` | ✅ 可以正常使用 `deepseek-chat` | ✅ 可以正常使用 `gpt-5.5` |
+
+
+---
+
+## 端口转发功能
+
+DevContainer 支持端口转发，让你可以在浏览器中直接访问容器内运行的 Web 服务（如开发服务器、文档网站、API 服务等），无需手动配置端口映射。
+
+### 快速开始
+
+#### 1. 配置要转发的端口
+
+在仓库根目录的 `.devcontainer/devcontainer.json` 中添加 `forwardPorts`：
+
+```json
+{
+  "name": "My Project",
+  "image": "node:18",
+  "forwardPorts": [3000, 5173, 8080],
+  "postCreateCommand": "npm install && npm run dev"
+}
+```
+
+**说明：**
+- `forwardPorts`: 声明要转发的端口列表
+- 示例中配置了 3000、5173、8080 三个端口
+
+#### 2. 创建 DevContainer
+
+1. 在仓库页面点击顶部 **开发容器**
+2. 点击右侧 **创建开发容器**
+3. 等待容器创建完成
+
+#### 3. 访问转发的端口
+
+容器启动后，在 **开发容器** 详情页右侧会显示 **端口转发** 模块：
+
+```
+端口转发
+━━━━━━━━━━━━━━━━━━
+● 已启动 :5173  🔗
+  等待中 :3000
+  等待中 :8080
+```
+
+- **已启动**（绿色）：端口可以访问，点击 🔗 图标在新标签页打开
+- **等待中**（灰色）：端口还没有服务监听，或服务尚未启动
+
+点击已启动端口旁的链接图标，即可在浏览器中访问容器内的服务。
+
+---
+
+### 特殊配置：VitePress / Vite / 前端框架
+
+**如果你运行的是 VitePress、Vite、React、Vue 等前端开发服务器，需要额外配置 `base` 路径，否则会出现资源 404 错误。**
+
+#### 为什么需要配置？
+
+因为端口转发的访问地址是：
+```
+https://devstar.com/用户名/仓库名/devcontainer/forwardPorts/5173/
+```
+
+而不是：
+```
+http://localhost:5173/
+```
+
+如果不配置 `base`，VitePress 会认为自己运行在根目录 `/`，生成的资源路径（如 `/assets/style.css`）无法正确访问，导致 CSS、JavaScript 等资源加载失败（404 错误）。
+
+#### VitePress 配置示例
+
+**修改 `.vitepress/config.js` 或 `.vitepress/config.mts`：**
+
+```javascript
+import { defineConfig } from 'vitepress'
+
+// 从环境变量读取 base path（平台会自动注入）
+const base = process.env.DEVSTAR_FORWARD_PORT_BASE_5173?.replace(/\/?$/, '/') ?? '/'
+const origin = process.env.DEVSTAR_FORWARD_PORT_ORIGIN
+
+export default defineConfig({
+  title: '我的文档',
+  description: '项目文档',
+  base,  // 关键配置：使用环境变量设置 base path
+  
+  vite: {
+    server: {
+      // 设置外部访问的域名
+      ...(origin ? { origin } : {}),
+      // 修正 HMR WebSocket 路径
+      ...(base !== '/' ? { hmr: { path: `${base}@vite/` } } : {}),
+    }
+  }
+})
+```
+
+**关键点：**
+- `base`: 从 `DEVSTAR_FORWARD_PORT_BASE_5173` 环境变量读取
+- 本地开发时环境变量不存在，自动使用 `/`（不影响本地开发）
+- 在 DevContainer 中，平台会自动注入正确的路径
+
+#### 其他框架配置
+
+| 框架 | 配置文件 | 配置示例 |
+|------|---------|---------|
+| **Vite** | `vite.config.js` | `base: process.env.DEVSTAR_FORWARD_PORT_BASE_5173 ?? '/'` |
+| **Next.js** | `next.config.js` | `basePath: process.env.DEVSTAR_FORWARD_PORT_BASE_3000 ?? ''` |
+| **Create React App** | `.env` | `PUBLIC_URL=/path/to/app/` |
+| **Vue CLI** | `vue.config.js` | `publicPath: process.env.DEVSTAR_FORWARD_PORT_BASE_3000 ?? '/'` |
+| **Angular** | `angular.json` | `"baseHref": process.env.DEVSTAR_FORWARD_PORT_BASE_4200 ?? '/'` |
+
+**注意：** 环境变量名称中的端口号要和你配置的 `forwardPorts` 一致：
+- 端口 5173 → `DEVSTAR_FORWARD_PORT_BASE_5173`
+- 端口 3000 → `DEVSTAR_FORWARD_PORT_BASE_3000`
+
+#### 完整示例：VitePress 项目
+
+**1. `.devcontainer/devcontainer.json`**
+```json
+{
+  "name": "VitePress Docs",
+  "image": "node:18",
+  "forwardPorts": [5173],
+  "postCreateCommand": "npm install && npm run docs:dev"
+}
+```
+
+**2. `.vitepress/config.js`**
+```javascript
+import { defineConfig } from 'vitepress'
+
+const base = process.env.DEVSTAR_FORWARD_PORT_BASE_5173?.replace(/\/?$/, '/') ?? '/'
+const origin = process.env.DEVSTAR_FORWARD_PORT_ORIGIN
+
+export default defineConfig({
+  title: '项目文档',
+  base,
+  vite: {
+    server: {
+      ...(origin ? { origin } : {}),
+      ...(base !== '/' ? { hmr: { path: `${base}@vite/` } } : {}),
+    }
+  }
+})
+```
+
+**3. `package.json`**
+```json
+{
+  "scripts": {
+    "docs:dev": "vitepress dev docs --host 0.0.0.0"
+  }
+}
+```
+
+**说明：** `--host 0.0.0.0` 让开发服务器监听所有网络接口，这样平台才能访问容器内的服务。
+
+#### 测试是否配置正确
+
+1. 创建 DevContainer
+2. 等待端口状态变为 **已启动**
+3. 点击链接图标打开网站
+4. 检查：
+   - ✅ 页面正常显示
+   - ✅ CSS 样式正常加载
+   - ✅ 图片和其他资源正常显示
+   - ✅ 导航链接可以跳转
+   - ✅ 修改 Markdown 文件后页面自动刷新（HMR 正常）
+
+如果出现资源 404 错误或样式丢失，说明 `base` 配置有问题，请检查：
+- 是否正确读取了环境变量 `DEVSTAR_FORWARD_PORT_BASE_*`
+- 环境变量名称中的端口号是否和 `forwardPorts` 一致
+
+---
+
+### 注入的环境变量
+
+平台会在容器启动时自动注入以下环境变量：
+
+```bash
+# 每个端口都有专属的 base path
+DEVSTAR_FORWARD_PORT_BASE_5173=/user/repo/devcontainer/forwardPorts/5173/
+DEVSTAR_FORWARD_PORT_BASE_3000=/user/repo/devcontainer/forwardPorts/3000/
+
+# 第一个端口的简写（如果有多个端口）
+DEVSTAR_FORWARD_PORT_BASE=/user/repo/devcontainer/forwardPorts/5173/
+
+# 平台的域名
+DEVSTAR_FORWARD_PORT_ORIGIN=https://devstar.example.com
+```
+
+在应用配置中读取这些环境变量即可。
+
+---
+
+### 常见问题
+
+#### Q: 不配置 `base` 会怎样？
+
+**A:** 如果运行的是 VitePress、Vite 等前端开发服务器，不配置 `base` 会导致：
+- CSS、JavaScript、图片等资源返回 404 错误
+- 页面样式丢失或功能异常
+- 导航链接无法正确跳转
+- HMR 热更新失效
+
+**纯后端 API 服务不需要配置 `base`。**
+
+#### Q: 本地开发时环境变量不存在会有问题吗？
+
+**A:** 不会。通过 `??` 或 `||` 设置默认值：
+
+```javascript
+const base = process.env.DEVSTAR_FORWARD_PORT_BASE_5173 ?? '/'
+```
+
+本地开发时环境变量不存在，自动使用 `/`，不影响本地开发体验。
+
+#### Q: 端口一直显示"等待中"怎么办？
+
+**A:** 可能的原因：
+1. 容器内的服务还没启动完成（等待一会）
+2. 服务监听的是 `localhost` 而不是 `0.0.0.0`（改成 `--host 0.0.0.0`）
+3. 端口号配置错误（检查 `forwardPorts` 和实际服务端口是否一致）
+4. 服务启动失败（在 WebTerminal 中检查服务状态）
+
+#### Q: 支持哪些协议？
+
+**A:** 目前支持：
+- ✅ HTTP
+- ✅ HTTPS
+- ✅ WebSocket (ws/wss)
+
+不支持：
+- ❌ 原始 TCP/UDP 端口转发
+
+#### Q: 可以转发多个端口吗？
+
+**A:** 可以！在 `forwardPorts` 中配置多个端口：
+
+```json
+{
+  "forwardPorts": [3000, 5173, 8080, 9000]
+}
+```
+
+每个端口都会在详情页显示，并提供独立的访问链接。
