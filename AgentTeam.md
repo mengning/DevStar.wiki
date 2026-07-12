@@ -5,7 +5,7 @@ Agent Team 用来管理 DevStar 平台中的 Agent 模板、作用范围规则�
 如果按读者角色区分：
 
 - 想知道**怎么添加模板、怎么启动、怎么配置规则**，看这份文档。
-- 想知道**怎么开发一个新的 Agent 模板仓库**，看 [AgentSpec.md](./AgentSpec.md)。
+- 想知道**怎么从模板创建并开发一个新的 Agent**，看 [CreateAgentTemplate.md](./CreateAgentTemplate.md)。
 
 ## 这套机制现在是怎么工作的
 
