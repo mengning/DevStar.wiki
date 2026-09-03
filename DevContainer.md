@@ -107,7 +107,7 @@ User > Repo > Org > Global > devstar.cn
 
 ## 端口转发功能
 
-DevContainer 支持端口转发，让你可以在浏览器中直接访问容器内运行的 Web 服务（如开发服务器、文档网站、API 服务等），无需手动配置端口映射。
+DevContainer 支持端口转发，让你可以在浏览器中直接访问容器内运行的 Web 服务（如开发服务器、文档网站、API 服务等），实现完全云原生的Web相关项目的在线运行调试。
 
 ### 快速开始
 
@@ -348,3 +348,10 @@ const base = process.env.DEVSTAR_FORWARD_PORT_BASE_5173 ?? '/'
 ```
 
 每个端口都会在详情页显示，并提供独立的访问链接。
+
+---
+
+
+## [云端协同调试（DevContainer + RemoteDebug）](RemoteDebug)
+
+适用于基于 DevStar DevContainer 的嵌入式开发项目，项目在 DevContainer 中编译，QEMU、OpenOCD、J-Link GDB Server 或真实设备服务运行在开发者电脑上，DevStar负责在两端之间转发调试流量和固件产物，[详细使用方法...](RemoteDebug)

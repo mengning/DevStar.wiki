@@ -14,6 +14,8 @@ devstar start # 运行命令部署 DevStar Studio
 - [DevContainer容器化开发环境](DevContainer) 
    - 配置和启用claude、gemini、codex、opencode、qwen、iflow等AI CLI命令的方法
    - 支持将DevContainer Web端口转发到平台特定URL上，便于Web相关项目的线上开发调试
+- [云端协同调试（DevContainer + RemoteDebug）](RemoteDebug)
+   - 适用于基于 DevStar DevContainer 的嵌入式开发项目，项目在 DevContainer 中编译，QEMU、OpenOCD、J-Link GDB Server 或真实设备服务运行在开发者电脑上，DevStar负责在两端之间转发调试流量和固件产物。
 - [Actions — 开箱即用的CI/CD解决方案](Actions) : 
    - 一键启动Actions Runner
    - 支持在线调试CI脚本
