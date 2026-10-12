@@ -4,6 +4,7 @@
 
 目标：Agent Teams Empowering innovators to make the world better
 
+- ✅ 支持DevStar Chatbot绑定微信或飞书
 - ✅ 支持用户添加和创建Agents
 - ✅ 支持AI Native Workflow（意图 -> 交付标准（端到端测试用例） -> 代码生成 -> 测试验证 -> 提交PR -> CI/CD流水线）
 - ✅ 支持将DevContainer Web端口转发到平台特定URL上，便于Web相关项目的线上开发调试
