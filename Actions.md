@@ -57,6 +57,34 @@ DevStar 平台支持在线编辑并运行工作流以方便调试CI脚本：
 
 > 本地调试CI脚本参考[Github CLI](https://cli.github.com)、[Act](https://nektos.github.io/act/)、[GitHub Local Actions](https://sanjulaganepola.github.io/github-local-actions-docs/)。
 
+## 智能化处理CI脚本执行错误（AI Actions）
+
+DevStar 平台支持智能化处理CI脚本执行错误（AI Actions）：
+
+- CI脚本执行错误事件会自动触发AI Actions智能分析错误日志，以创建工单（Issue）或PR评论的方式提交Bug Report，对于特定类型的错误事件会根据AI Actions配置自动触发CI重新执行。
+- 手工触发AI Actions智能分析错误日志：打开/OWNER/REPO_NAME/actions/runs/WORKFLOW_NUMBER工作流页面，比如/devstar-admin/vitepress/actions/runs/1，点击【使用AI Actions分析】
+- 配置AI Actions：打开/OWNER/REPO_NAME/settings/ai/actions，比如/devstar-admin/vitepress/settings/ai/actions，其中【仓库专属追加 - 错误识别与处理规则】可以自定义新的错误类型和处理规则，实现人工处理一个错误，AI Actions智能处理这一类错误。错误识别与处理规则举例如下：
+```
+[
+  {
+    "id": "network-failure",
+    "recognition_prompt": "日志明确显示 timeout、connection refused、network unreachable 或 DNS 解析失败，且没有认证失败或来源不存在的证据。",
+    "handling_prompt": "先根据失败地址和日志检查网络连通性及配置。若是仓库中固定写错的地址或其他需修改的配置，请修正后重新运行，此类问题平台不会自动重跑。若诊断为偶发或外部网络故障，平台可自动重跑一次并记录结果；重跑后仍失败则需人工排查。",
+    "auto_action": "retry_workflow"
+  },
+  {
+    "id": "action-auth",
+    "recognition_prompt": "Runner 拉取外部 Action 失败，日志明确显示 authentication required、unauthorized、401、403 或 permission denied；不要把认证问题归为网络超时。",
+    "handling_prompt": "请检查 CI 脚本是否可以正常访问该 Action；如果是外部 Action，可请平台管理员通过[管理后台 → Actions → Action 镜像仓库](../../-/admin/actions/action-repos)核对是否需要镜像。镜像不能代替认证与权限检查，镜像管理仅平台管理员有权限；不得在工单中披露认证凭据。"
+  },
+  {
+    "id": "action-not-found",
+    "recognition_prompt": "Runner 拉取外部 Action 失败，日志明确显示 repository not found、404 或指定版本不存在，且没有认证失败或网络超时的证据。",
+    "handling_prompt": "核对 CI 脚本中的 Action 来源和版本；修正错误的引用，或请平台管理员通过[管理后台 → Actions → Action 镜像仓库](../../-/admin/actions/action-repos)核对并镜像该 Action，确认可用后重新运行。镜像管理仅平台管理员有权限。"
+  }
+]
+```
+
 ## 自托管Runner及跨平台支持
 
 您可以从[act_runner发布页面](https://gitea.com/gitea/act_runner/releases)下载二进制文件。 然而，如果您想使用最新的夜间构建版本，可以从[下载页面](https://dl.gitea.com/act_runner/)下载。

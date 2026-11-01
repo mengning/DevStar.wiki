@@ -1,19 +1,33 @@
-## 快速开始
+# DevStar 用户指南
+
+DevStar 用于托管项目、讨论需求、评审代码和运行 CI；默认提供新工单简要分析，Agent 协作按需开启。使用现有 DevStar 站点时，无需自行安装。
+
+## 第一次使用
+
+1. **进入站点并登录**：自建站点先按[安装指南](InstallGuide)完成安装和账户设置；使用团队站点时向管理员获取地址和账号。
+2. **准备项目**：创建或导入一个仓库。只使用工单可先建空仓库；需要 Agent 提交 PR 时，仓库须已有提交和默认分支。
+3. **使用内置 AI**：创建工单即可使用默认简要分析，不必先配置模型或编写提示词。按[AI 协作快速开始](AI-Collaboration-Check)了解结果，再按需接入 Agent；也可在设置中关闭分析。
+
+## 自建站点入口
 
 ```bash
 curl -fsSL https://devstar.cn/install | bash
 devstar start # 运行命令部署 DevStar Studio
 ```
 - [安装部署方法详解](InstallGuide)
-- [Release Notes](ReleaseNotes)
+- [版本更新说明](ReleaseNotes)
+
+安装后登录、打开项目并新建工单即可使用内置分析；自定义 AI 配置是可选项。无需阅读源码、编译项目或制作 Agent 模板才能使用站点。
 
 ## 文档目录
 
 - [DevStar Chatbot](Chatbot)
-   - 网页 / 飞书 / 微信的配置、仓库选择、创建工单、AI Step 与功能边界
+   - 网页 / 飞书 / 微信的配置、仓库选择、创建工单与功能边界
+
+- [AI Issues](AI-Issues)
+   - 新建工单的简要分析开关、处理提示词及正文草案
 
 - [Agent Team](AgentTeam)
-   - [DevStar平台兼容Agent规范](AgentSpec)
    - [Bugfix Agent](BugfixAgent)
       - 从项目仓库设置 -> AI设置 -> Agent Team 一键启动Agent
       - 使用 Issue 触发分析、授权修复并生成 PR
@@ -30,9 +44,14 @@ devstar start # 运行命令部署 DevStar Studio
 - [Actions — 开箱即用的CI/CD解决方案](Actions) : 
    - 一键启动Actions Runner
    - 支持在线调试CI脚本
+   - 支持智能化处理CI脚本执行错误（AI Actions）
    - 支持复用DevContainer容器作为CI脚本的执行环境
    - 兼容Github Actions CI脚本语法等
 
 - [内置MCP Server](MCPServer) : 说明 MCP Server 的功能及快速上手（包含插件与手动配置步骤）；适合需要将 AI 助手接入 DevStar 的用户。
+
+## 开发自己的 Agent
+
+使用现有 Agent 不需要阅读本节。开发者参见[创建 Agent 模板与 Runtime 接口](CreateAgentTemplate)。
 
 更多文档和示例会持续补充，欢迎贡献或提 [issue](https://github.com/mengning/DevStar/issues/new/choose)。
