@@ -9,7 +9,7 @@
 - ✅ 支持用户添加和创建Agents
 - ✅ 支持AI Native Workflow（意图 -> 交付标准（端到端测试用例） -> 代码生成 -> 测试验证 -> 提交PR -> CI/CD流水线）
 - ✅ 支持将DevContainer Web端口转发到平台特定URL上，便于Web相关项目的线上开发调试
-- ✅ 支持云端协同调试（DevContainer + RemoteDebug），适用于嵌入式开发项目
+- ✅ 支持云端协同调试（DevContainer + RemoteDebug），适用于嵌入式开发项目，2.0.9开始增加了使用 Agent 完成连接和调试
 
 ### Release v1.x
 
