@@ -7,7 +7,7 @@ Spec Agent 对照已有规格评审工单需求，说明已有覆盖、变更影
 本页的需求评审结论需要支持该能力的 Spec Agent 模板版本；已有实例需更新后重新部署，只升级平台不会自动升级 Agent 的专业能力。
 
 - 项目仓库已有提交和默认分支。可以完全没有规格文件，不必先手工制作演示规格。
-- 内置 AI 分析无需配置模型；外部 Agent 的模型要求以启动页检查为准，已有配置可复用，提示缺少时再按[快速开始](AI-Collaboration-Check)补充。
+- 内置 AI 分析无需配置模型；外部 Agent 的模型要求以启动页检查为准，已有配置可复用，提示缺少时再按[Agent Team 使用指南](AgentTeam)补充。
 - 按 [Agent Team](AgentTeam)添加或选择 [Spec Agent 模板](https://devstar.cn/devstar-agents/spec-agent)，在目标项目启动实例，并给予提交规格 PR 所需权限。
 
 ## 创建需求工单
