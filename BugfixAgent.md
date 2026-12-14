@@ -5,10 +5,9 @@ Bugfix Agent 根据可复现的缺陷定位原因、修改代码、运行验证�
 ## 开始前
 
 - 业务项目仓库已有源码、提交和默认分支；提供可用的复现方法或测试命令。
-- 内置 AI 分析无需配置模型；外部 Agent 的模型要求以启动页检查为准，已有配置可复用，提示缺少时再按[Agent Team 使用指南](AgentTeam)补充。
-- 按 [Agent Team](AgentTeam)选择或添加 [Bugfix Agent 模板](https://devstar.cn/devstar-agents/bugfix-agent)，在业务项目启动实例。修复并创建 PR 需要相应代码和 PR 写权限，仅诊断则不应授予不必要的写权限。
+- 内置 AI 分析无需配置模型；外部 Agent 的模型要求以启动页检查为准，已有配置可复用，提示缺少时再按 [Agent Team 使用指南](AgentTeam) 补充。
+- 按 [Agent Team](AgentTeam) 选择或添加 [Bugfix Agent 模板](https://devstar.cn/devstar-agents/bugfix-agent)（如 `v0.1.0`），在业务项目启动实例。修复并创建 PR 需要相应代码和 PR 写权限，仅诊断则不应授予不必要的写权限。
 
-已有项目可直接使用，不必为了体验 Agent 另建项目、复制玩具函数或手工修改代码制造缺陷。测试依赖和执行环境按项目及模板说明准备。
 
 ## 提交缺陷工单
 
@@ -23,7 +22,6 @@ Bugfix Agent 根据可复现的缺陷定位原因、修改代码、运行验证�
 交付：请修复并提交评审 PR，说明根因与验证结果，不修改无关文件、不合并。
 ```
 
-将上述占位内容替换为项目事实。比如报告“保存失败后输入丢失”，要同时给出可复现的失败条件、应保留的输入和验证方法；不要让 Agent 猜测业务决定或编造不存在的测试命令。
 
 ## 授权修复并检查结果
 
@@ -33,7 +31,7 @@ Bugfix Agent 根据可复现的缺陷定位原因、修改代码、运行验证�
 
 也可直接使用实际实例支持的命令，例如 `@bugfix-agent /fix 按本工单修复、验证并提交评审PR，不合并`；仅诊断可用 `/diagnose`。无需同时点击建议和发送命令，避免重复任务。
 
-打开真实 PR，而非只看“已完成”摘要：
+打开真实 PR，评审：
 
 - 代码差异是否真正修复所报问题，修改范围是否受控。
 - 原本失败的复现或测试是否通过，已有测试是否回归。
@@ -56,3 +54,14 @@ Bugfix Agent 根据可复现的缺陷定位原因、修改代码、运行验证�
 | PR 已创建但不能判断修复正确 | 对照工单复现，并检查真实测试结果；创建 PR 本身不是修复正确的证明 |
 
 模板代码、支持命令与项目运行要求见 [Bugfix Agent 业务说明](https://devstar.cn/devstar-agents/bugfix-agent)。普通用户无需修改 Agent 业务代码来适配平台更新。
+
+## agent测评表现
+
+在 **SWE-bench Lite `test` 全量 300 题**的单次运行中，DevStar 默认提供的 **Bugfix Agent `v0.1.0`** 实测表现如下（单题上限 32 次模型调用）：
+
+| Agent | Model | Resolved | Avg Tokens / Case | Est. Cost / Case | Median Time |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Bugfix Agent `v0.1.0` | DeepSeek Flash (`DeepSeek-V4.1-Flash-1017`) | **70.0%**  | ~486.1K | $0.051–$0.103 | ~214s |
+
+> 7 题因环境校验失败未调用模型，平均 Token 与费用按实际调用模型的 293 题统计（费用依据 2026-11-15 公开定价估算）；
+结果基于 `bugfix-agent-benchmark v0.1.0` 与本地 SWE-bench 官方评分器 `4.1.0` 测得，尚未提交官方榜单认证。完整分仓库表现与榜单横向对比见 [Bugfix Agent 仓库说明](https://devstar.cn/devstar-agents/bugfix-agent)，复现或评测自定义 Agent 请参阅 [Bugfix Agent 测评操作指南](BugfixAgentEvaluation)。

@@ -50,6 +50,7 @@ devstar start # 运行命令部署 DevStar Studio
    - 兼容Github Actions CI脚本语法等
 
 - [内置MCP Server](MCPServer) : 说明 MCP Server 的功能及快速上手（包含插件与手动配置步骤）；适合需要将 AI 助手接入 DevStar 的用户。
+- [TeamSkills 共享团队 Agent 资源](TeamSkills)在不同团队成员和不同项目的 Agent 会话中共享 Skill、规则、文档和 MCP 工具。
 
 ## 开发自己的 Agent
 
